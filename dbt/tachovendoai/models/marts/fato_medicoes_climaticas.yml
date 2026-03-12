@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fato_medicoes_climaticas
+    description: "Tabela fato com as medições climáticas - conecta as dimensões e contém as métricas"
+    columns:
+      - name: sk_medicao
+        description: "Chave surrogate única da medição"
+        tests:
+          - unique
+          - not_null
+      
+      - name: sk_cidade
+        description: "Chave estrangeira para a dimensão cidade"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cidade')
+              field: sk_cidade
+      
+      - name: sk_tempo
+        description: "Chave estrangeira para a dimensão tempo"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_tempo')
+              field: sk_tempo
+      
+      - name: sk_condicao
+        description: "Chave estrangeira para a dimensão condição climática"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_condicao_climatica')
+              field: sk_condicao
+      
+      - name: temperatura
+        description: "Temperatura medida em graus Celsius"
+        tests:
+          - not_null
+      
+      - name: sensacao_termica
+        description: "Sensação térmica em graus Celsius"
+      
+      - name: velocidade_do_vento
+        description: "Velocidade do vento em km/h"
+      
+      - name: grau_vento
+        description: "Direção do vento em graus"
+      
+      - name: pressao_atmosferica
+        description: "Pressão atmosférica"
+      
+      - name: precipitacao
+        description: "Precipitação em milímetros"
+      
+      - name: umidade
+        description: "Umidade relativa do ar em porcentagem"
+      
+      - name: cobertura_nuvens
+        description: "Cobertura de nuvens em porcentagem"
+      
+      - name: indice_uv
+        description: "Índice UV"
+      
+      - name: visibilidade
+        description: "Visibilidade em quilômetros"
+      
+      - name: data_carregamento
+        description: "Timestamp de quando o fato foi carregado"

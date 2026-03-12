@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_condicao_climatica
+    description: "Dimensão de condições climáticas - classifica o clima por códigos e categorias"
+    columns:
+      - name: sk_condicao
+        description: "Chave surrogate da condição climática (gerada a partir de código e descrição)"
+        tests:
+          - unique
+          - not_null
+      
+      - name: codigo_clima
+        description: "Código numérico da condição climática (código Weatherstack)"
+        tests:
+          - not_null
+          - unique
+      
+      - name: descricao_meteorologica
+        description: "Descrição textual do clima"
+        tests:
+          - not_null
+      
+      - name: icone_principal
+        description: "URL do ícone principal representando o clima"
+      
+      - name: categoria_clima
+        description: "Categoria agregada do clima (Tempestade, Chuva, Neve, etc.)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Limpo", "Nublado", "Chuva", "Neve", "Neblina", "Tempestade", "Não informada"]
+      
+      - name: condicao_simplificada
+        description: "Classificação simplificada do clima (Bom, Nublado, Chuvoso, Não informada)"
+        tests:
+          - accepted_values:
+              values: ["Bom", "Nublado", "Chuvoso", "Neve", "Tempestade", "Neblina", "Não informada"]
+      
+      - name: data_carregamento
+        description: "Timestamp de quando a dimensão foi carregada"

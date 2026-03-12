@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: dev
+    database: tachovendoai
+    schema: dev
+    tables:
+      - name: raw_dados_meteorologicos
+        columns:
+          - name: id
+          - name: cidade
+          - name: regiao
+          - name: pais
+          - name: latitude
+          - name: longitude
+          - name: timezone_id
+          - name: hora_local
+          - name: localtime_epoch
+          - name: utc_offset
+          - name: observation_time
+          - name: temperatura
+          - name: sensacao_termica
+          - name: codigo_clima
+          - name: descricao_meteorologica
+          - name: icones_clima
+          - name: velocidade_do_vento
+          - name: direcao_vento
+          - name: grau_vento
+          - name: pressao_atmosferica
+          - name: precipitacao
+          - name: umidade
+          - name: cobertura_nuvens
+          - name: indice_uv
+          - name: visibilidade
+          - name: data_de_inclusao

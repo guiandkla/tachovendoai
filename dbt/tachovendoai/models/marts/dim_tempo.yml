@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_tempo
+    description: "Dimensão de tempo - permite análises temporais"
+    columns:
+      - name: sk_tempo
+        description: "Chave surrogate da dimensão tempo (gerada a partir da data/hora)"
+        tests:
+          - unique
+          - not_null
+      
+      - name: data_completa
+        description: "Data e hora completa da medição"
+        tests:
+          - not_null
+          - unique
+      
+      - name: localtime_epoch
+        description: "Timestamp Unix da medição"
+      
+      - name: hora
+        description: "Hora do dia (0-23)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 23
+      
+      - name: dia
+        description: "Dia do mês (1-31)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 31
+      
+      - name: mes
+        description: "Mês do ano (1-12)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 12
+      
+      - name: ano
+        description: "Ano da medição"
+        tests:
+          - not_null
+      
+      - name: dia_semana
+        description: "Dia da semana (0=domingo, 1=segunda, ..., 6=sábado)"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 6
+      
+      - name: nome_dia_semana
+        description: "Nome do dia da semana em português"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"]
+      
+      - name: utc_offset
+        description: "Diferença de fuso horário em relação ao UTC"

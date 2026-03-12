@@ -1,0 +1,65 @@
+services:
+
+  db:
+    container_name: postgres_container
+    env_file:
+      - .env
+    image: postgres:15.17
+    ports:
+      - "5000:5432"
+    environment:
+      POSTGRES_DB: tachovendoai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ../postgres/data:/var/lib/postgresql/data
+      - ../postgres/airflow_init.sql:/docker-entrypoint-initdb.d/airflow_init.sql
+    networks:
+      - my-network
+
+  airflow:
+    env_file:
+      - .env
+    container_name: airflow_container
+    image: apache/airflow:3.0.0
+    ports:
+      - "8000:8080"
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@db:5432/tachovendoai
+    volumes:
+      - ../airflow/dags:/opt/airflow/dags
+      - ../src:/opt/airflow/src
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    depends_on:
+      - db
+
+    networks:
+      - my-network
+
+    command: >
+      bash -c "pip install psycopg2-binary requests apache-airflow-providers-docker &&
+              airflow db migrate &&
+              airflow standalone"
+
+  dbt:
+    container_name: dbt_container
+    env_file:
+      - .env
+    image: ghcr.io/dbt-labs/dbt-postgres:latest
+    depends_on:
+      - db
+    volumes:
+      - ../dbt:/usr/app
+      - ./profiles:/root/.dbt
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - '108'
+    working_dir: /usr/app/tachovendoai
+    networks:
+      - my-network
+    command: run
+
+networks:
+  my-network:
+    driver: bridge

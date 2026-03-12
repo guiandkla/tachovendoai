@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_cidade
+    description: "Dimensão de cidades - contém informações geográficas das localidades monitoradas"
+    columns:
+      - name: sk_cidade
+        description: "Chave surrogate da dimensão cidade (gerada a partir de cidade, país e região)"
+        tests:
+          - unique
+          - not_null
+      
+      - name: nome_cidade
+        description: "Nome da cidade"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Joinville", "Blumenau", "Florianopolis"]
+      
+      - name: regiao
+        description: "Estado/Região da cidade"
+        tests:
+          - not_null
+      
+      - name: pais
+        description: "País da cidade"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Brazil"]
+      
+      - name: latitude
+        description: "Coordenada geográfica - latitude"
+        tests:
+          - not_null
+      
+      - name: longitude
+        description: "Coordenada geográfica - longitude"
+        tests:
+          - not_null
+      
+      - name: timezone_id
+        description: "Fuso horário da cidade (ex: America/Sao_Paulo)"
+      
+      - name: data_carregamento
+        description: "Timestamp de quando a dimensão foi carregada"

@@ -1,0 +1,12 @@
+tachovendoai:
+  outputs:
+    dev:
+      dbname: tachovendoai
+      host: db
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      port: 5432
+      schema: dev
+      threads: 4
+      type: postgres
+      user: postgres
+  target: dev

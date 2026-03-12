@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: stg_weather_api__dados_clima
+    description: "Staging dos dados meteorológicos, com dados limpos e preparados para o modelo dimensional"
+    columns:
+      - name: id
+        description: "Chave primária da tabela raw"
+        tests:
+          - unique
+          - not_null
+      
+      - name: cidade
+        description: "Nome da cidade"
+        tests:
+          - not_null
+      
+      - name: regiao
+        description: "Estado da cidade"
+      
+      - name: pais
+        description: "País da cidade"
+        tests:
+          - not_null
+      
+      - name: latitude
+        description: "Coordenada geográfica - latitude"
+      
+      - name: longitude
+        description: "Coordenada geográfica - longitude"
+      
+      - name: timezone_id
+        description: "Identificador do fuso horário"
+      
+      - name: hora_local
+        description: "Data e hora local da medição"
+        tests:
+          - not_null
+      
+      - name: localtime_epoch
+        description: "Timestamp Unix da medição"
+      
+      - name: utc_offset
+        description: "Diferença de fuso horário em relação ao UTC"
+      
+      - name: observation_time
+        description: "Horário da observação (formato HH:MM AM/PM)"
+      
+      - name: temperatura
+        description: "Temperatura atual em graus Celsius"
+        tests:
+          - not_null
+      
+      - name: sensacao_termica
+        description: "Sensação térmica em graus Celsius"
+      
+      - name: codigo_clima
+        description: "Código numérico da condição climática"
+        tests:
+          - not_null
+      
+      - name: descricao_meteorologica
+        description: "Descrição textual do clima"
+      
+      - name: icones_clima
+        description: "Array de URLs para ícones representando o clima"
+      
+      - name: velocidade_do_vento
+        description: "Velocidade do vento em km/h"
+      
+      - name: direcao_vento
+        description: "Direção do vento"
+      
+      - name: grau_vento
+        description: "Direção do vento em graus"
+      
+      - name: pressao_atmosferica
+        description: "Pressão atmosférica em hPa"
+      
+      - name: precipitacao
+        description: "Precipitação em milímetros"
+      
+      - name: umidade
+        description: "Umidade relativa do ar em porcentagem"
+      
+      - name: cobertura_nuvens
+        description: "Cobertura de nuvens em porcentagem"
+      
+      - name: indice_uv
+        description: "Índice UV"
+      
+      - name: visibilidade
+        description: "Visibilidade em quilômetros"
+      
+      - name: data_de_inclusao
+        description: "Data e hora que o registro foi inserido no banco"
+      
+      - name: horario_de_inclusao
+        description: "Data de inclusão ajustada para o fuso horário local"

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: temperatura_media_por_cidade
+    description: "Camada analítica com agregações climáticas por cidade, tempo e condição"
+    columns:
+      - name: nome_cidade
+        description: "Nome da cidade"
+        tests:
+          - not_null
+      
+      - name: pais
+        description: "País"
+      
+      - name: ano
+        description: "Ano da medição"
+        tests:
+          - not_null
+      
+      - name: mes
+        description: "Mês da medição"
+        tests:
+          - not_null
+      
+      - name: categoria_clima
+        description: "Categoria do clima predominante"
+      
+      - name: temperatura_media
+        description: "Temperatura média do período"
+      
+      - name: sensacao_termica_media
+        description: "Sensação térmica média"
+      
+      - name: umidade_media
+        description: "Umidade relativa média"
+      
+      - name: precipitacao_media
+        description: "Precipitação média"
+      
+      - name: total_medicoes
+        description: "Número total de medições no período"
+        tests:
+          - not_null

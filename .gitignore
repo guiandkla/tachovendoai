@@ -1,0 +1,30 @@
+# .env que contém a chave da API
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# dbt
+target/
+logs/
+dbt_packages/
+
+# Airflow
+airflow/logs
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Docker volumes locais
+postgres/data
+
+# dbt user id local
+**/.user.yml
