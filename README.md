@@ -1,12 +1,13 @@
 ## TachovendoAI 🌧️
 
 Um pipeline completo de dados meteorológicos, utilizando boas práticas de engenharia de dados (ingestão, modelagem dimensional e orquestração).
-
 ---
 
 ### 📋 Visão Geral
 
 **TachovendoAI** é um projeto de portfólio que demonstra a construção end-to-end de um pipeline de dados meteorológicos, desde a coleta em uma API externa até a disponibilização de modelo analítico pronto para BI.
+
+<img width="1536" height="1024" alt="Arquitetura" src="https://github.com/user-attachments/assets/5f894fe1-8cf7-4c20-bb34-954e7853e641" />
 
 #### 🎯 Objetivo
 
