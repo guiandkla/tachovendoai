@@ -157,7 +157,7 @@ tachovendoai/
 #### Passo 1: Clone o Repositório
 
 ```bash
-git clone https://github.com/<seu-usuario>/tachovendoai.git
+git clone https://github.com/guiandkla/tachovendoai.git
 cd tachovendoai/docker
 ```
 
